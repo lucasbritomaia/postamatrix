@@ -1,0 +1,21 @@
+name: PostaMatrix CI Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    name: Verify Build, Assets & Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Syntax Check JavaScript
+        run: node --check app.js
+      - name: Run Automated Test Suite
+        run: npm test

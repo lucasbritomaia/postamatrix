@@ -1,0 +1,28 @@
+{
+  "project_number": "#012",
+  "repository_name": "postamatrix",
+  "display_name": "PostaMatrix",
+  "tagline": "Responsive Outlook-Safe HTML Email Builder & Dark-Mode/102KB Quirks Simulator",
+  "created_by": "Lucas Brito Maia & Lukie Labs",
+  "portfolio_url": "https://lukie.com.br",
+  "linkedin_url": "https://linkedin.com/in/lucasbritomaia",
+  "replaces_commercial_software": "Stripo ($15/mo) & BEE Free Pro ($30/mo)",
+  "category": "Privacy-First Document & Media Studio",
+  "tech_stack": [
+    "XHTML Transitional Table Compiler",
+    "Gmail 102.4KB Byte Gauge",
+    "Dark-Mode Inversion Simulator",
+    "Vanilla CSS"
+  ],
+  "github_topics": [
+    "email-builder",
+    "html-email",
+    "mjml-alternative",
+    "outlook-safe",
+    "transactional-email",
+    "lukie-labs"
+  ],
+  "license": "MIT",
+  "entry_html": "index.html",
+  "test_command": "npm test"
+}

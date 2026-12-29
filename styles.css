@@ -1,0 +1,443 @@
+/* ==========================================================================
+   LUKIE LABS — AEROSPACE & QUANTUM INSTRUMENTATION DESIGN SYSTEM (2027)
+   Engineered by Lucas Brito Maia & Lukie Labs (https://lukie.com.br)
+   Vanilla CSS • Zero Clichés • High-Contrast WCAG 2.1 AA • Tactile Depth
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+  /* Core Obsidian & Brushed Titanium Surfaces (NO purple/violet!) */
+  --bg-void: hsl(220, 24%, 5%);
+  --bg-chassis: hsl(218, 22%, 8%);
+  --bg-panel: hsl(217, 20%, 11%);
+  --bg-elevated: hsl(216, 18%, 14.5%);
+  --bg-interactive: hsl(215, 18%, 18%);
+  --bg-glass: hsla(218, 22%, 10%, 0.78);
+
+  /* Specular Hairline Borders (subtle metallic bevels, never neon outlines) */
+  --border-subtle: hsla(210, 32%, 82%, 0.08);
+  --border-strong: hsla(210, 32%, 85%, 0.15);
+  --specular-top: inset 0 1px 0 0 hsla(210, 50%, 96%, 0.09);
+  --shadow-panel: 0 18px 42px -12px hsla(222, 45%, 2%, 0.72), var(--specular-top);
+  --shadow-control: 0 2px 6px hsla(222, 45%, 2%, 0.45), var(--specular-top);
+
+  /* Precision Telemetry Accents: Cryo-Cyan, Phosphor-Emerald, Solar-Amber, Crimson */
+  --accent-cyan: hsl(188, 92%, 52%);
+  --accent-cyan-soft: hsla(188, 92%, 52%, 0.13);
+  --accent-cyan-ink: hsl(220, 30%, 6%);
+  --accent-emerald: hsl(158, 82%, 46%);
+  --accent-emerald-soft: hsla(158, 82%, 46%, 0.13);
+  --accent-amber: hsl(38, 95%, 56%);
+  --accent-amber-soft: hsla(38, 95%, 56%, 0.14);
+  --accent-crimson: hsl(352, 84%, 58%);
+  --accent-crimson-soft: hsla(352, 84%, 58%, 0.14);
+
+  /* Typography Ink Hierarchy (WCAG 2.1 AA tested >= 4.8:1) */
+  --ink-primary: hsl(210, 28%, 96%);
+  --ink-secondary: hsl(214, 16%, 72%);
+  --ink-muted: hsl(215, 13%, 54%);
+
+  /* Typography Families */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii & Motion */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink-primary);
+  background-color: var(--bg-void);
+  /* Atmospheric ambient light cones + ultra-fine metallic micro-texture (NO grid lines!) */
+  background-image:
+    radial-gradient(ellipse 75% 45% at 15% -8%, hsla(188, 90%, 48%, 0.11), transparent 65%),
+    radial-gradient(ellipse 60% 40% at 88% 4%, hsla(158, 82%, 44%, 0.07), transparent 60%),
+    radial-gradient(ellipse 80% 55% at 50% 108%, hsla(212, 40%, 18%, 0.25), transparent 70%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Subtle SVG noise surface texture overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.022;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Accessible Keyboard Focus */
+:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+/* Top Futuristic Telemetry Chrome Bar */
+.ll-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ll-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.ll-hub-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.32rem 0.65rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  text-decoration: none;
+  letter-spacing: 0.03em;
+  transition: all 180ms var(--ease-out);
+}
+
+.ll-hub-link:hover {
+  color: var(--ink-primary);
+  border-color: var(--border-strong);
+  background: var(--bg-elevated);
+}
+
+.ll-proj-id {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent-cyan);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  background: var(--accent-cyan-soft);
+}
+
+.ll-author-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.ll-author-tag strong {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.ll-author-tag a {
+  color: var(--accent-cyan);
+  text-decoration: none;
+}
+
+.ll-author-tag a:hover {
+  text-decoration: underline;
+}
+
+/* Main Workspace Container */
+.ll-shell {
+  width: min(1400px, 100% - 2.5rem);
+  margin: 1.5rem auto 2.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Clean Precision Header (NO biscuit pills above H1, NO gradient text fills!) */
+.ll-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ll-hero h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--ink-primary);
+}
+
+.ll-hero-sub {
+  margin: 0.38rem 0 0;
+  color: var(--ink-secondary);
+  max-width: 68ch;
+  font-size: 0.94rem;
+}
+
+.ll-telemetry-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.ll-readout {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.38rem 0.72rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--specular-top);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-secondary);
+}
+
+.ll-readout .val {
+  color: var(--accent-emerald);
+  font-weight: 600;
+}
+
+/* Tactile Instrument Panels */
+.ll-panel {
+  background: linear-gradient(180deg, hsla(216, 20%, 13%, 0.92) 0%, hsla(218, 22%, 9.5%, 0.96) 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+  overflow: hidden;
+}
+
+.ll-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.15rem;
+  background: hsla(218, 24%, 7%, 0.55);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ll-panel-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ll-panel-body {
+  padding: 1.15rem;
+}
+
+/* Precision Buttons & Controls */
+.ll-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-control);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 0.83rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 140ms var(--ease-out), background 140ms var(--ease-out), border-color 140ms var(--ease-out);
+  text-decoration: none;
+}
+
+.ll-btn:hover:not(:disabled) {
+  background: var(--bg-interactive);
+  transform: translateY(-1px);
+}
+
+.ll-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.ll-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ll-btn-primary {
+  background: var(--accent-cyan);
+  border-color: transparent;
+  color: var(--accent-cyan-ink);
+  font-weight: 600;
+}
+
+.ll-btn-primary:hover:not(:disabled) {
+  background: hsl(188, 95%, 58%);
+}
+
+.ll-btn-emerald {
+  background: var(--accent-emerald);
+  border-color: transparent;
+  color: hsl(220, 30%, 6%);
+  font-weight: 600;
+}
+
+.ll-btn-danger {
+  background: var(--accent-crimson-soft);
+  border-color: hsla(352, 84%, 58%, 0.35);
+  color: hsl(352, 92%, 72%);
+}
+
+.ll-input, .ll-select, .ll-textarea {
+  width: 100%;
+  padding: 0.58rem 0.8rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: hsla(220, 26%, 6%, 0.85);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  transition: border-color 150ms var(--ease-out);
+}
+
+.ll-textarea, .ll-mono {
+  font-family: var(--font-mono);
+  font-size: 0.81rem;
+}
+
+.ll-input:focus, .ll-select:focus, .ll-textarea:focus {
+  outline: none;
+  border-color: var(--accent-cyan);
+}
+
+.ll-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-secondary);
+}
+
+/* Status Tags */
+.ll-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.52rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 500;
+}
+.ll-tag-cyan { background: var(--accent-cyan-soft); color: var(--accent-cyan); }
+.ll-tag-emerald { background: var(--accent-emerald-soft); color: var(--accent-emerald); }
+.ll-tag-amber { background: var(--accent-amber-soft); color: var(--accent-amber); }
+.ll-tag-crimson { background: var(--accent-crimson-soft); color: var(--accent-crimson); }
+
+/* Mandatory Lukie Labs Attribution Footer */
+.ll-footer {
+  margin-top: auto;
+  padding: 1.1rem 1.5rem;
+  border-top: 1px solid var(--border-subtle);
+  background: hsla(220, 25%, 5%, 0.85);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.79rem;
+  color: var(--ink-muted);
+}
+
+.ll-footer strong {
+  color: var(--ink-primary);
+}
+
+.ll-footer a {
+  color: var(--accent-cyan);
+  text-decoration: none;
+}
+
+.ll-footer a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .ll-topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0.7rem 1rem;
+  }
+  .ll-shell {
+    width: calc(100% - 1.25rem);
+    margin: 1rem auto 2rem;
+  }
+  .ll-author-tag {
+    white-space: normal;
+  }
+}
+
+
+/* PostaMatrix Outlook-Safe Email Compiler */
+.pm-grid { display: grid; grid-template-columns: 370px 1fr; gap: 1.2rem; align-items: start; }
+.pm-blocks { display: flex; flex-direction: column; gap: 0.55rem; }
+.pm-block-item {
+  padding: 0.7rem 0.85rem; border-radius: var(--radius-sm);
+  background: hsla(220, 25%, 7%, 0.86); border: 1px solid var(--border-subtle);
+}
+.pm-preview-shell {
+  display: flex; justify-content: center; padding: 1.2rem;
+  background: hsl(220, 26%, 6%); border-radius: var(--radius-md); border: 1px solid var(--border-strong);
+}
+.pm-iframe {
+  width: 640px; max-width: 100%; height: 540px; border: 0; border-radius: 6px;
+  background: #ffffff; transition: width 200ms var(--ease-out), filter 200ms var(--ease-out);
+}
+.pm-iframe.mobile-view { width: 375px; }
+.pm-iframe.forced-dark { filter: invert(0.92) hue-rotate(180deg); }
+@media (max-width: 960px) { .pm-grid { grid-template-columns: 1fr; } }

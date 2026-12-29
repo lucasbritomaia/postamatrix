@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PostaMatrix — Outlook-Safe HTML Email &amp; Dark-Mode Compiler | Created by Lucas Brito Maia &amp; Lukie Labs</title>
+  <meta name="description" content="Standalone responsive HTML email block builder compiling Outlook-safe table markup with Gmail 102KB clipping gauge and dark-mode simulator. Created by Lucas Brito Maia &amp; Lukie Labs." />
+  <meta name="author" content="Lucas Brito Maia &amp; Lukie Labs" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="ll-topbar">
+    <div class="ll-brand">
+      <a class="ll-hub-link" href="../index.html">← Lukie Labs Hub</a>
+      <img src="./assets/icon.svg" alt="PostaMatrix Logo" width="28" height="28" style="border-radius:6px;" />
+      <span class="ll-proj-id">#012 // POSTAMATRIX</span>
+    </div>
+    <div class="ll-author-tag">
+      <span>Created by <strong>Lucas Brito Maia &amp; Lukie Labs</strong></span>
+      <span>•</span>
+      <a href="https://lukie.com.br" target="_blank" rel="noopener">lukie.com.br</a>
+      <span>•</span>
+      <a href="https://linkedin.com/in/lucasbritomaia" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </header>
+
+  <main class="ll-shell">
+    <section class="ll-hero">
+      <div>
+        <h1>PostaMatrix Responsive Email &amp; Client Quirks Compiler</h1>
+        <p class="ll-hero-sub">
+          Build transactional and product emails compiling to 100% Outlook Word-engine-safe nested <code>&lt;table&gt;</code> HTML—complete with Dark-Mode inversion preview, Gmail 102.4 KB clip budget, and preserved template variables.
+        </p>
+      </div>
+      <div class="ll-telemetry-strip">
+        <div class="ll-readout">Gmail 102.4KB Clip Budget: <span id="pm-byte-gauge" class="val">0 KB</span></div>
+        <div class="ll-readout">Outlook Compatibility: <span id="pm-compat" class="val">100% Table-Safe</span></div>
+      </div>
+    </section>
+
+    <div class="pm-grid">
+      <section class="ll-panel" aria-label="Email block composer">
+        <div class="ll-panel-head">
+          <h2 class="ll-panel-title">Modular Email Blocks</h2>
+        </div>
+        <div class="ll-panel-body" style="display:flex; flex-direction:column; gap:0.85rem;">
+          <div style="display:flex; gap:0.45rem;">
+            <select id="pm-new-type" class="ll-select">
+              <option value="hero">Hero Headline &amp; Intro</option>
+              <option value="otp">Security OTP / Verification Box</option>
+              <option value="receipt">Invoice / Receipt Line Table</option>
+              <option value="cta">Primary Action Button</option>
+              <option value="footer">Compliance &amp; Unsubscribe Footer</option>
+            </select>
+            <button id="pm-add-block" class="ll-btn ll-btn-emerald" type="button">+ Block</button>
+          </div>
+
+          <div id="pm-block-list" class="pm-blocks"></div>
+
+          <div style="display:flex; gap:0.5rem; padding-top:0.5rem; border-top:1px solid var(--border-subtle);">
+            <button id="pm-dl-html" class="ll-btn ll-btn-primary" type="button" style="flex:1;">Download .HTML ↓</button>
+            <button id="pm-copy-html" class="ll-btn" type="button">Copy HTML</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="ll-panel" aria-label="Email client simulator and generated source">
+        <div class="ll-panel-head">
+          <h2 class="ll-panel-title">Client Viewport &amp; Forced Dark-Mode Simulator</h2>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button id="pm-view-desktop" class="ll-btn" type="button" style="padding:0.28rem 0.65rem; font-size:0.74rem;">Desktop (640px)</button>
+            <button id="pm-view-mobile" class="ll-btn" type="button" style="padding:0.28rem 0.65rem; font-size:0.74rem;">Mobile (375px)</button>
+            <button id="pm-toggle-dark" class="ll-btn" type="button" style="padding:0.28rem 0.65rem; font-size:0.74rem;">Simulate Outlook Dark Inversion</button>
+          </div>
+        </div>
+        <div class="ll-panel-body" style="display:flex; flex-direction:column; gap:0.9rem;">
+          <div class="pm-preview-shell">
+            <iframe id="pm-preview-frame" class="pm-iframe" title="Compiled Email Preview"></iframe>
+          </div>
+          <div>
+            <label class="ll-label" for="pm-html-source">Compiled Inline-CSS Nested Table HTML (Variables Preserved)</label>
+            <textarea id="pm-html-source" class="ll-textarea" rows="7" readonly spellcheck="false"></textarea>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="ll-footer">
+    <div><strong>PostaMatrix</strong> — Created by <strong>Lucas Brito Maia &amp; Lukie Labs</strong>. Zero-Lock-In HTML Email Compiler.</div>
+    <div>
+      <a href="https://lukie.com.br" target="_blank" rel="noopener">lukie.com.br</a> &nbsp;•&nbsp;
+      <a href="https://linkedin.com/in/lucasbritomaia" target="_blank" rel="noopener">linkedin.com/in/lucasbritomaia</a>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
